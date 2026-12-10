@@ -1,0 +1,21 @@
+{
+  "name": "dio-bike-rentals-gsasr",
+  "type": "managed_online",
+  "region": "eastus2",
+  "scoring_uri": "https://dio-bike-rentals-gsasr.eastus2.inference.ml.azure.com/score",
+  "http_method": "POST",
+  "auth_mode": "key",
+  "deployment": {
+    "name": "ensemble-v1",
+    "model": "diobikeautoml2:1",
+    "algorithm": "VotingEnsemble",
+    "instance_type": "Standard_D2as_v4",
+    "instance_count": 1
+  },
+  "request_example": "sample-request.json",
+  "verification": {
+    "endpoint_provisioning": "Succeeded",
+    "deployment_provisioning": "Creating",
+    "inference_test": "pending"
+  }
+}
