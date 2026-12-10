@@ -15,6 +15,18 @@ O conjunto público da Capital Bikeshare, preparado para o laboratório da Micro
 5. Em Best model summary e Models + child jobs, compare o NRMSE das tentativas concluídas. Valores menores indicam menor erro na validação.
 6. Nesta interface, o fluxo de publicação fica em Deploy → Real-time endpoint. Escolha autenticação e uma instância compatível, execute a inferência na aba Test e guarde o resultado antes de remover o endpoint de demonstração.
 
-## Situação do experimento
+## Resultados de validação
 
-O dataset foi registrado e o treinamento dio-bike-automl foi enviado ao Azure. A avaliação e o teste do endpoint estão em andamento.
+O job dio-bike-automl concluiu em 9 min 32 s. O Azure ML selecionou o VotingEnsemble, que combina LightGBM e Random Forest.
+
+| Modelo | NRMSE de validação |
+| --- | ---: |
+| VotingEnsemble | **0,08620** |
+| LightGBM | 0,09358 |
+| Random Forest | 0,09502 |
+
+A pontuação vem da divisão de validação usada pelo AutoML. Ela não mede o desempenho em um período futuro independente.
+
+## Endpoint
+
+O Azure confirmou a criação do endpoint gerenciado em East US 2. A implantação do modelo e a inferência estão em verificação.
