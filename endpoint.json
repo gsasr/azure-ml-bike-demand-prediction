@@ -15,7 +15,10 @@
   "request_example": "sample-request.json",
   "verification": {
     "endpoint_provisioning": "Succeeded",
-    "deployment_provisioning": "Creating",
-    "inference_test": "pending"
+    "deployment_provisioning": "Succeeded",
+    "inference_test": "passed",
+    "observed_response": [
+      1870.389648114819
+    ]
   }
 }
