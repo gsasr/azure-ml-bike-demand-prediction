@@ -27,6 +27,12 @@ O job dio-bike-automl concluiu em 9 min 32 s. O Azure ML selecionou o VotingEnse
 
 A pontuação vem da divisão de validação usada pelo AutoML. Ela não mede o desempenho em um período futuro independente.
 
-## Endpoint
+## Endpoint e teste
 
-O Azure confirmou a criação do endpoint gerenciado em East US 2. A implantação do modelo e a inferência estão em verificação.
+O modelo diobikeautoml2:1 foi implantado em East US 2, em um endpoint online gerenciado autenticado. A implantação ensemble-v1 usou uma instância Standard_D2as_v4.
+
+- [Configuração do endpoint](endpoint.json)
+- [JSON enviado no teste](sample-request.json)
+- Resposta observada no Azure ML Studio: [1870.389648114819] aluguéis estimados.
+
+A primeira tentativa retornou SubscriptionNotRegistered. Depois do registro de provedores do Azure, o endpoint e sua implantação atingiram o estado Succeeded.
